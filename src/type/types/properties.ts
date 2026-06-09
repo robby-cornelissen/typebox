@@ -81,7 +81,7 @@ export type TRequiredArray<Properties extends TProperties,
   },
   RequiredKeys extends string[] = TUnionToTuple<Extract<keyof RequiredProperties, string>>,
   Result extends string[] | undefined = 
-    RequiredKeys extends [] ? undefined : RequiredKeys
+    RequiredKeys extends [] ? undefined : [string] extends RequiredKeys ? string[] | undefined : RequiredKeys
 > = Result
 /** Creates a RequiredArray derived from the given TProperties value. */
 export function RequiredArray<Properties extends TProperties>(properties: Properties): TRequiredArray<Properties> {

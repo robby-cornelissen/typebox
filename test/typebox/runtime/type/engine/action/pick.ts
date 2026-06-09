@@ -136,7 +136,7 @@ Test('Should Pick 7', () => {
     Type.Literal('y'),
     Type.Literal('z')
   ])
-  const T: Type.TObject<{ x: Type.TNumber; y: Type.TString; z: Type.TBoolean }> = Type.Pick(A, B)
+  const T: Type.TObject<{ x: Type.TOptional<Type.TNumber>; y: Type.TString; z: Type.TOptional<Type.TBoolean> }> = Type.Pick(A, B)
   Assert.IsTrue(Type.IsObject(T))
   Assert.IsTrue(Type.IsNumber(T.properties.x))
   Assert.IsTrue(Type.IsOptional(T.properties.x))
